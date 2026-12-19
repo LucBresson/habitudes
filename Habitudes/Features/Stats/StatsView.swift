@@ -58,8 +58,11 @@ struct StatsView: View {
                     VStack(spacing: 0) {
                         ForEach(Array(ordered.enumerated()), id: \.element.uuid) { index, habit in
                             VStack(spacing: 0) {
-                                NavigationLink(value: habit.uuid) {
+                                Button {
+                                    path.append(habit.uuid)
+                                } label: {
                                     habitRow(habit)
+                                        .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityHint("Affiche le détail")
@@ -190,6 +193,7 @@ struct StatsView: View {
             }
         }
         .frame(height: 6)
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
